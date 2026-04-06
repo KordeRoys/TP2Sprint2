@@ -64,6 +64,7 @@ async function insertSuperHero() {
  //Por cada vez que se ejecute esta función, se insertará un nuevo documento con la información del superhéroe.
 
 
+ 
 
  //-Eliminar documento:
 /* 
@@ -74,6 +75,7 @@ async function deleteSuperHero(nombreSuperHeroe) {
 deleteSuperHero("Spiderman"); //iniciamos la función con el nombre del superhéroe que queremos eliminar. En este caso, se eliminará el documento que tenga el nombre "Spiderman".
 */
  
+
 
 //-Buscar documentos:
 /*
@@ -88,7 +90,7 @@ findSuperHeroes(); */
 
 //-Actualizar documentos:
 
-async function updateSuperHero (nombreSuperHeroe) {
+async function updateSuperHero (nombreSuperHeroe) { //async sirve para definir una función asíncrona, lo que permite usar la palabra clave await dentro de ella para esperar a que se resuelvan las promesas antes de continuar con la ejecución del código.
     const result = await SuperHero.updateOne(//con el metodo updateOne() se busca el documento que coincida con el nombre del superheroe y se actualiza el campo edad a 26. El resultado de esta operacion se almacena en la variable result.
         { nombreSuperHeroe: nombreSuperHeroe },
         { $set: { edad: 26 } } // $set es un operador de actualización que se utiliza para establecer el valor de un campo específico en un documento. En este caso, se está estableciendo el campo edad a 26.
